@@ -29,3 +29,11 @@ const updateOneDepartment = async (departmentId) => {
 
   return response.data;
 };
+
+export {
+  createOneDepartement,
+  getAllManagers,
+  getAllDepartments,
+  getOneDepartement,
+  updateOneDepartment,
+};
