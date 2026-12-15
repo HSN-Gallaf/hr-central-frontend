@@ -24,7 +24,7 @@ const getOneDepartement = async (departmentId) => {
   return response.data;
 };
 
-const updateOneDepartment = async (departmentId) => {
+const updateOneDepartment = async (departmentId, formData) => {
   const response = await api.put(`/departments/${departmentId}`, formData);
 
   return response.data;

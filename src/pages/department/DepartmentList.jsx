@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { getAllDepartments } from "../../services/departmentService";
 
 const DepartmentList = () => {
@@ -37,6 +38,9 @@ const DepartmentList = () => {
               )}
 
               <p>Department Status: {department.status}</p>
+              <Link to={`/departments/${department._id}/edit`}>
+                Edit Department
+              </Link>
             </div>
           ))
         : null}
