@@ -8,6 +8,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import CreateDepartment from "./pages/department/CreateDepartment";
 import DepartmentList from "./pages/department/DepartmentList";
 import UpdateDepartment from "./pages/department/UpdateDepartment";
+import PositionList from "./pages/positions/PositionList";
+import CreatePosition from "./pages/positions/CreatePosition";
 function App() {
   return (
     <div>
@@ -25,6 +27,7 @@ function App() {
           }
         />
 
+        {/* Department */}
         <Route
           path="/departments"
           element={
@@ -46,6 +49,25 @@ function App() {
           element={
             <ProtectedRoute>
               <UpdateDepartment />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Position */}
+
+        <Route
+          path="/positions"
+          element={
+            <ProtectedRoute>
+              <PositionList />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/positions/create"
+          element={
+            <ProtectedRoute>
+              <CreatePosition />
             </ProtectedRoute>
           }
         />

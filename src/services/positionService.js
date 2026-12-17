@@ -1,7 +1,7 @@
 import api from "./api";
 
 const createOnePosition = async (formData) => {
-  const response = await api.post("/positions");
+  const response = await api.post("/positions", formData);
 
   return response.data;
 };
