@@ -33,7 +33,7 @@ const CreatePosition = () => {
   const handleSubmit = async (event) => {
     try {
       event.preventDefault();
-      const respones = await createOnePosition(formData);
+      const response = await createOnePosition(formData);
       navigate("/positions");
     } catch (err) {
       setError(err?.response?.data?.message);

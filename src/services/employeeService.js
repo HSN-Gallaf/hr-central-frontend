@@ -1,6 +1,6 @@
 import api from "./api";
 
-const createEmployee = async (formData) => {
+const createOneEmployee = async (formData) => {
   const response = await api.post("/employees", formData);
 
   return response.data;
@@ -24,4 +24,9 @@ const updateOneEmployee = async (employeeId, formData) => {
   return response.data;
 };
 
-export { createEmployee, getAllEmployees, getOneEmployee, updateOneEmployee };
+export {
+  createOneEmployee,
+  getAllEmployees,
+  getOneEmployee,
+  updateOneEmployee,
+};
