@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { getAllPositions } from "../../services/positionService";
+import { Link } from "react-router";
 
 const PositionList = () => {
   const [positions, setPositions] = useState([]);
@@ -32,6 +33,7 @@ const PositionList = () => {
               <p>Status:{position.status}</p>
               <p>Description:{position.description}</p>
               <p>Department:{position.department.name}</p>
+              <Link to={`/positions/${position._id}`}>Edit Position</Link>
             </div>
           ))
         : null}

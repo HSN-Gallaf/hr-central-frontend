@@ -10,6 +10,7 @@ import DepartmentList from "./pages/department/DepartmentList";
 import UpdateDepartment from "./pages/department/UpdateDepartment";
 import PositionList from "./pages/positions/PositionList";
 import CreatePosition from "./pages/positions/CreatePosition";
+import UpdatePosition from "./pages/positions/UpdatePosition";
 function App() {
   return (
     <div>
@@ -68,6 +69,14 @@ function App() {
           element={
             <ProtectedRoute>
               <CreatePosition />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/positions/:positionId"
+          element={
+            <ProtectedRoute>
+              <UpdatePosition />
             </ProtectedRoute>
           }
         />
