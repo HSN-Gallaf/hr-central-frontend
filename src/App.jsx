@@ -15,6 +15,7 @@ import EmployeeList from "./pages/employee/EmployeeList";
 import CreateEmployee from "./pages/employee/CreateEmployee";
 import EmployeeDetails from "./pages/employee/EmployeeDetails";
 import UpdateEmployee from "./pages/employee/UpdateEmployee";
+import ResetPassword from "./pages/auth/ResetPassword";
 function App() {
   return (
     <div>
@@ -23,6 +24,14 @@ function App() {
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
+        <Route
+          path="/set-password"
+          element={
+            <ProtectedRoute>
+              <ResetPassword />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/dashboard"
           element={
