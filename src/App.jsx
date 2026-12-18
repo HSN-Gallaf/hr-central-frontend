@@ -14,6 +14,7 @@ import UpdatePosition from "./pages/positions/UpdatePosition";
 import EmployeeList from "./pages/employee/EmployeeList";
 import CreateEmployee from "./pages/employee/CreateEmployee";
 import EmployeeDetails from "./pages/employee/EmployeeDetails";
+import UpdateEmployee from "./pages/employee/UpdateEmployee";
 function App() {
   return (
     <div>
@@ -53,6 +54,14 @@ function App() {
           element={
             <ProtectedRoute>
               <EmployeeDetails />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/employees/:employeeId/edit"
+          element={
+            <ProtectedRoute>
+              <UpdateEmployee />
             </ProtectedRoute>
           }
         />

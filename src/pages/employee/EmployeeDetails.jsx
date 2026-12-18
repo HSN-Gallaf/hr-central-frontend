@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getOneEmployee } from "../../services/employeeService";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
 const EmployeeDetails = () => {
   const { employeeId } = useParams();
@@ -24,7 +24,11 @@ const EmployeeDetails = () => {
     try {
       const response = await getOneEmployee(employeeId);
 
-      setEmployee(response);
+      setEmployee({
+        ...response.employee,
+        username: response.user.username,
+        role: response.user.role,
+      });
     } catch (err) {
       setError(err?.response?.data?.message);
     }
@@ -33,6 +37,7 @@ const EmployeeDetails = () => {
   useEffect(() => {
     loadData();
   }, []);
+
   return (
     <div>
       <h1>Employee Details</h1>
@@ -40,6 +45,7 @@ const EmployeeDetails = () => {
       <p>
         Name: {employee.firstName} {employee.lastName}
       </p>
+      <p>Username: {employee.username}</p>
       <p>Phone: {employee.phone}</p>
       <p>City: {employee.city}</p>
       <p>Hire Date: {employee.hireDate}</p>
@@ -48,6 +54,8 @@ const EmployeeDetails = () => {
       <p>Employment Type: {employee.employmentType}</p>
       <p>Department: {employee.department.name}</p>
       <p>Position: {employee.position.title}</p>
+      <p>Account Type: {employee.role}</p>
+      <Link to={`/employees/${employee._id}/edit`}>Edit Employee</Link>
     </div>
   );
 };
