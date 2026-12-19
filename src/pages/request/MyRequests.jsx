@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { getMyRequests } from "../../services/requestService";
+import { Link } from "react-router";
 
 const MyRequests = () => {
   const [requests, setRequests] = useState([]);
@@ -32,6 +33,8 @@ const MyRequests = () => {
               <p>Status: {request.status}</p>
               <p>Reviewer: {request.reviewer?.username}</p>
               <p>Review Comment: {request.reviewComment}</p>
+
+              <Link to={`/requests/${request._id}/edit`}>Edit Request</Link>
             </div>
           ))
         : null}

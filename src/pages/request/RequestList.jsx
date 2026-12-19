@@ -35,7 +35,7 @@ const RequestList = () => {
               <p>Reviewer: {request.reviewer?.username}</p>
               <p>Review Comment: {request.reviewComment}</p>
 
-              <Link to={`/requests/${request._id}`}>Edit Request</Link>
+              <Link to={`/requests/${request._id}/review`}>Add Review</Link>
             </div>
           ))
         : null}

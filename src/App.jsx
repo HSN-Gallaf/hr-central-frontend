@@ -19,6 +19,8 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import RequestList from "./pages/request/RequestList";
 import CreateRequest from "./pages/request/CreateRequest";
 import MyRequests from "./pages/request/MyRequests";
+import UpdateRequest from "./pages/request/UpdateRequest";
+import ReviewRequest from "./pages/request/ReviewRequest";
 function App() {
   return (
     <div>
@@ -153,6 +155,22 @@ function App() {
           element={
             <ProtectedRoute>
               <MyRequests />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/requests/:requestId/edit"
+          element={
+            <ProtectedRoute>
+              <UpdateRequest />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/requests/:requestId/review"
+          element={
+            <ProtectedRoute>
+              <ReviewRequest />
             </ProtectedRoute>
           }
         />
