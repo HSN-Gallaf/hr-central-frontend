@@ -16,6 +16,9 @@ import CreateEmployee from "./pages/employee/CreateEmployee";
 import EmployeeDetails from "./pages/employee/EmployeeDetails";
 import UpdateEmployee from "./pages/employee/UpdateEmployee";
 import ResetPassword from "./pages/auth/ResetPassword";
+import RequestList from "./pages/request/RequestList";
+import CreateRequest from "./pages/request/CreateRequest";
+import MyRequests from "./pages/request/MyRequests";
 function App() {
   return (
     <div>
@@ -124,6 +127,32 @@ function App() {
           element={
             <ProtectedRoute>
               <UpdatePosition />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Request */}
+        <Route
+          path="/requests"
+          element={
+            <ProtectedRoute>
+              <RequestList />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/requests/create"
+          element={
+            <ProtectedRoute>
+              <CreateRequest />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/requests/my-requests"
+          element={
+            <ProtectedRoute>
+              <MyRequests />
             </ProtectedRoute>
           }
         />
