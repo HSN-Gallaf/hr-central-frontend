@@ -1,0 +1,378 @@
+/* ---------- Request Page Header ---------- */
+
+.request-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.request-page-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  color: #282521;
+}
+
+.request-page-header p {
+  margin: 0;
+  color: #85827b;
+  font-size: 0.95rem;
+}
+
+.request-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.request-header-actions .btn-primary,
+.request-header-actions .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.request-header-actions .btn-primary {
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+}
+
+.request-header-actions .btn-primary:hover {
+  background: #90632c;
+}
+
+.request-header-actions .btn-secondary {
+  color: #393630;
+  background: #f4f1e9;
+  border: 1px solid #e5e2dc;
+}
+
+.request-header-actions .btn-secondary:hover {
+  background: #eae5db;
+}
+
+/* ---------- Request Form (Create, Update, Review) ---------- */
+
+.request-form-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(31, 27, 24, 0.04);
+}
+
+.request-form {
+  display: grid;
+  gap: 28px;
+}
+
+.request-form-section {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e5e2dc;
+}
+
+.request-form-section:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.request-section-header {
+  margin-bottom: 4px;
+}
+
+.request-section-header h2 {
+  margin: 0 0 7px;
+  color: #282521;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.request-section-header p {
+  margin: 0;
+  color: #85827b;
+  font-size: 0.88rem;
+}
+
+.request-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.request-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.request-form .field label {
+  color: #393630;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.request-form .field input,
+.request-form .field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  color: #282521;
+  background: #faf9f6;
+  border: 1px solid #e5e2dc;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.request-form .field input:focus,
+.request-form .field select:focus {
+  border-color: #b98a4b;
+  box-shadow: 0 0 0 3px rgba(185, 138, 75, 0.12);
+}
+
+.request-form .field select {
+  cursor: pointer;
+}
+
+.request-form .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.request-form .form-actions button,
+.request-form .form-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.request-form .btn-primary {
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+}
+
+.request-form .btn-primary:hover {
+  background: #90632c;
+}
+
+.request-form .form-actions .btn:not(.btn-primary) {
+  color: #393630;
+  background: #f4f1e9;
+  border: 1px solid #e5e2dc;
+}
+
+.request-form .form-actions .btn:not(.btn-primary):hover {
+  background: #eae5db;
+}
+
+.request-form .error {
+  margin: 0;
+  color: #b65b52;
+}
+
+/* ---------- Request Lists (My Requests & Request List) ---------- */
+
+.request-list-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  color: #b65b52;
+  background: #f6dedc;
+  border: 1px solid #ebc3bf;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.request-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.request-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(31, 27, 24, 0.04);
+}
+
+.request-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.request-card-header h2 {
+  margin: 0;
+  color: #282521;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.request-status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.request-status-badge.is-pending {
+  color: #a9782f;
+  background: #f6e8cd;
+}
+
+.request-status-badge.is-approved {
+  color: #43866a;
+  background: #d9f1e6;
+}
+
+.request-status-badge.is-rejected {
+  color: #b65b52;
+  background: #f6dedc;
+}
+
+.request-card-details {
+  display: grid;
+  gap: 10px;
+}
+
+.request-card-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0ede6;
+  font-size: 0.9rem;
+}
+
+.request-card-details p:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.request-card-details span {
+  color: #85827b;
+  flex-shrink: 0;
+}
+
+.request-card-details strong {
+  color: #282521;
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+
+.request-card-footer {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.request-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 14px;
+  color: #393630;
+  background: #f4f1e9;
+  border: 1px solid #e5e2dc;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.request-action-link:hover {
+  background: #eae5db;
+}
+
+.request-empty-state {
+  padding: 40px 24px;
+  color: #85827b;
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.request-empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .request-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .request-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .request-header-actions .btn-primary,
+  .request-header-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .request-form-card {
+    padding: 20px;
+  }
+
+  .request-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .request-form .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .request-form .form-actions button,
+  .request-form .form-actions a.btn {
+    width: 100%;
+  }
+}
