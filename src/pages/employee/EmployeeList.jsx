@@ -5,6 +5,7 @@ import {
 } from "../../services/employeeService";
 import { Link } from "react-router";
 import { getAllDepartments } from "../../services/departmentService";
+import "./employees.css";
 
 const EmployeeList = () => {
   const [employees, setEmployees] = useState([]);
@@ -51,51 +52,99 @@ const EmployeeList = () => {
   }
 
   return (
-    <div>
-      <h1>Employee List</h1>
-      {error}
+    <div className="container page">
+      <div className="employee-page-header employee-list-header">
+        <div>
+          <h1>Employee List</h1>
+          <p>View and search employees in your organization.</p>
+        </div>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="searchInput"
-          id="searchInput"
-          value={searchInput.searchInput}
-          onChange={handleChange}
-        />
-        <select
-          name="department"
-          id="department"
-          value={searchInput.department}
-          onChange={handleChange}
-        >
-          <option value="">------------</option>
-          {departments.length > 0
-            ? departments.map((department) => (
-                <option key={department._id} value={department._id}>
-                  {department.name}
-                </option>
-              ))
-            : null}
-        </select>
-        <button>Search</button>
-      </form>
+        <Link to="/employees/create" className="btn btn-primary">
+          + Create Employee
+        </Link>
+      </div>
 
-      {employees.length > 0
-        ? employees.map((employee) => (
-            <div key={employee._id}>
-              <p>
-                Name: {employee.firstName} {employee.lastName}
-              </p>
-              <p>Phone: {employee.phone}</p>
-              <p>Department: {employee.department.name}</p>
-              <p>Position: {employee.position.title}</p>
-              <Link to={`/employees/${employee._id}`}>
-                See Employee Details
-              </Link>
+      {error && <p className="employee-list-error">{error}</p>}
+
+      <div className="employee-filter-card">
+        <form className="employee-search-form" onSubmit={handleSubmit}>
+          <div className="field">
+            <label htmlFor="searchInput">Search</label>
+            <input
+              type="text"
+              name="searchInput"
+              id="searchInput"
+              placeholder="Search by name or email..."
+              value={searchInput.searchInput}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="department">Department</label>
+            <select
+              name="department"
+              id="department"
+              value={searchInput.department}
+              onChange={handleChange}
+            >
+              <option value="">All departments</option>
+              {departments.length > 0
+                ? departments.map((department) => (
+                    <option key={department._id} value={department._id}>
+                      {department.name}
+                    </option>
+                  ))
+                : null}
+            </select>
+          </div>
+
+          <button type="submit" className="btn btn-primary">
+            Search
+          </button>
+        </form>
+      </div>
+
+      {employees.length > 0 ? (
+        <div className="employee-grid">
+          {employees.map((employee) => (
+            <div key={employee._id} className="employee-card">
+              <div className="employee-card-header">
+                <h2>
+                  {employee.firstName} {employee.lastName}
+                </h2>
+                <span className="employee-role-badge">
+                  {employee.department?.name}
+                </span>
+              </div>
+
+              <div className="employee-card-details">
+                <p>
+                  <span>Position</span>
+                  <strong>{employee.position?.title}</strong>
+                </p>
+                <p>
+                  <span>Phone</span>
+                  <strong>{employee.phone}</strong>
+                </p>
+              </div>
+
+              <div className="employee-card-footer">
+                <Link
+                  to={`/employees/${employee._id}`}
+                  className="employee-details-link"
+                >
+                  See Employee Details
+                </Link>
+              </div>
             </div>
-          ))
-        : null}
+          ))}
+        </div>
+      ) : (
+        <div className="employee-empty-state">
+          <p>No employees found.</p>
+        </div>
+      )}
     </div>
   );
 };
