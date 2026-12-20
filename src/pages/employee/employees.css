@@ -410,3 +410,128 @@
     width: 100%;
   }
 }
+
+/* ---------- Employee Details ---------- */
+
+.employee-details-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.employee-details-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.employee-details-actions .btn-primary,
+.employee-details-actions .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.employee-details-actions .btn-primary {
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+}
+
+.employee-details-actions .btn-primary:hover {
+  background: #90632c;
+}
+
+.employee-details-actions .btn-secondary {
+  color: #393630;
+  background: #f4f1e9;
+  border: 1px solid #e5e2dc;
+}
+
+.employee-details-actions .btn-secondary:hover {
+  background: #eae5db;
+}
+
+.employee-details-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(31, 27, 24, 0.04);
+  display: grid;
+  gap: 28px;
+}
+
+.employee-details-last-section {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.employee-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.employee-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #faf9f6;
+  border: 1px solid #eeeae2;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.employee-detail-item span {
+  color: #85827b;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.employee-detail-item strong {
+  color: #282521;
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* ---------- Employee Details Responsive ---------- */
+
+@media (max-width: 640px) {
+  .employee-details-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .employee-details-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .employee-details-actions .btn-primary,
+  .employee-details-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .employee-details-card {
+    padding: 20px;
+  }
+
+  .employee-details-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
