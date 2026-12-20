@@ -3,7 +3,9 @@ import {
   createOneDepartement,
   getAllManagers,
 } from "../../services/departmentService";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import "./departments.css";
+
 const CreateDepartment = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -29,10 +31,11 @@ const CreateDepartment = () => {
       setError(err?.response?.data?.message);
     }
   };
+
   const handleSubmit = async (event) => {
     try {
       event.preventDefault();
-      const respones = await createOneDepartement(formData);
+      await createOneDepartement(formData);
       navigate("/departments");
     } catch (err) {
       setError(err?.response?.data?.message);
@@ -42,59 +45,98 @@ const CreateDepartment = () => {
   useEffect(() => {
     loadData();
   }, []);
+
   return (
-    <div>
-      <h1>Create Department</h1>
-      {error}
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="name">Name:</label>
-        <input
-          type="text"
-          name="name"
-          id="name"
-          value={formData.name}
-          onChange={handleChange}
-        />
+    <div className="container page">
+      <div className="department-page-header">
+        <div>
+          <h1>Create Department</h1>
+          <p>Add a new department and assign leadership.</p>
+        </div>
 
-        <label htmlFor="description">Description</label>
-        <input
-          type="text"
-          name="description"
-          id="description"
-          value={formData.description}
-          onChange={handleChange}
-        />
+        <div className="department-header-actions">
+          <Link to="/departments" className="btn btn-secondary">
+            Back to List
+          </Link>
+        </div>
+      </div>
 
-        <label htmlFor="manager">Manager</label>
-        <select
-          name="manager"
-          id="manager"
-          value={formData.manager}
-          onChange={handleChange}
-        >
-          <option value="">------------</option>
-          {managers.length > 0
-            ? managers.map((manager) => (
-                <option key={manager._id} value={manager._id}>
-                  {manager.firstName} {manager.lastName}
-                </option>
-              ))
-            : null}
-        </select>
+      <div className="card department-form-card">
+        <form className="form department-form" onSubmit={handleSubmit}>
+          {error && <p className="error">{error}</p>}
 
-        <label htmlFor="status">Status</label>
-        <select
-          name="status"
-          id="status"
-          value={formData.status}
-          onChange={handleChange}
-        >
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-        </select>
+          <div className="department-form-section">
+            <div className="department-section-header">
+              <h2>Department Details</h2>
+              <p>Enter the department name, description, and status.</p>
+            </div>
 
-        <button>Create Department</button>
-      </form>
+            <div className="form-row">
+              <div className="field">
+                <label htmlFor="name">Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="status">Status</label>
+                <select
+                  name="status"
+                  id="status"
+                  value={formData.status}
+                  onChange={handleChange}
+                >
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="field">
+                <label htmlFor="description">Description</label>
+                <input
+                  type="text"
+                  name="description"
+                  id="description"
+                  value={formData.description}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="manager">Manager</label>
+                <select
+                  name="manager"
+                  id="manager"
+                  value={formData.manager}
+                  onChange={handleChange}
+                >
+                  <option value="">Select manager</option>
+                  {managers.length > 0
+                    ? managers.map((manager) => (
+                        <option key={manager._id} value={manager._id}>
+                          {manager.firstName} {manager.lastName}
+                        </option>
+                      ))
+                    : null}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="form-actions">
+            <button type="submit" className="btn btn-primary">
+              Create Department
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
