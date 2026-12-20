@@ -21,6 +21,9 @@ import CreateRequest from "./pages/request/CreateRequest";
 import MyRequests from "./pages/request/MyRequests";
 import UpdateRequest from "./pages/request/UpdateRequest";
 import ReviewRequest from "./pages/request/ReviewRequest";
+import PreformanceReviewList from "./pages/preformanceReview/PreformanceReviewList";
+import CreatePreformanceReview from "./pages/preformanceReview/CreatePreformanceReview";
+
 function App() {
   return (
     <div>
@@ -171,6 +174,24 @@ function App() {
           element={
             <ProtectedRoute>
               <ReviewRequest />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Preformance Review */}
+        <Route
+          path="/preformance-reviews"
+          element={
+            <ProtectedRoute>
+              <PreformanceReviewList />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/preformance-reviews/create"
+          element={
+            <ProtectedRoute>
+              <CreatePreformanceReview />
             </ProtectedRoute>
           }
         />

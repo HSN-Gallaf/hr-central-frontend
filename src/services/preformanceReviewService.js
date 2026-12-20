@@ -1,37 +1,37 @@
 import api from "./api";
 
 const createOneReview = async (formData) => {
-  const response = await api.post("/preformance-review", formData);
+  const response = await api.post("/preformance-reviews", formData);
 
   return response.data;
 };
 
 const getAllReviews = async () => {
-  const response = await api.get("/preformance-review");
+  const response = await api.get("/preformance-reviews");
 
   return response.data;
 };
 
 const getMyReviews = async () => {
-  const response = await api.get("/preformance-review/my-reviews");
+  const response = await api.get("/preformance-reviews/my-reviews");
 
   return response.data;
 };
 
 const getOneReview = async (reviewId) => {
-  const response = await api.get(`/preformance-review/${reviewId}`);
+  const response = await api.get(`/preformance-reviews/${reviewId}`);
 
   return response.data;
 };
 
 const updateOneReview = async (reviewId, formData) => {
-  const response = api.put(`/preformance-review/${reviewId}`, formData);
+  const response = api.put(`/preformance-reviews/${reviewId}`, formData);
 
   return response.data;
 };
 
 const deleteOneReview = async (reviewId) => {
-  const response = await api.delete(`/preformance-review/${reviewId}`);
+  const response = await api.delete(`/preformance-reviews/${reviewId}`);
 
   return response.data;
 };
