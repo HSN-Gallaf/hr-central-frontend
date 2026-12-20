@@ -535,3 +535,17 @@
     gap: 14px;
   }
 }
+
+.employee-form .form-actions button,
+.employee-form .form-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
