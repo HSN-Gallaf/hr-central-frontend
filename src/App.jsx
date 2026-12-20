@@ -26,196 +26,199 @@ import CreatePreformanceReview from "./pages/preformanceReview/CreatePreformance
 import ShowMyPreformanceReview from "./pages/preformanceReview/ShowMyPreformanceReview";
 import PreformanceReviewDetails from "./pages/preformanceReview/PreformanceReviewDetails";
 import UpdatePreformanceReview from "./pages/preformanceReview/UpdatePreformanceReview";
-
+import "./App.css";
 function App() {
   return (
-    <div>
+    <div className="app-layout">
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/sign-up" element={<SignupPage />} />
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/set-password" element={<ResetPassword />} />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
 
-        {/* Employee */}
-        <Route
-          path="/employees"
-          element={
-            <ProtectedRoute>
-              <EmployeeList />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/employees/create"
-          element={
-            <ProtectedRoute>
-              <CreateEmployee />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/employees/:employeeId"
-          element={
-            <ProtectedRoute>
-              <EmployeeDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/employees/:employeeId/edit"
-          element={
-            <ProtectedRoute>
-              <UpdateEmployee />
-            </ProtectedRoute>
-          }
-        />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/sign-up" element={<SignupPage />} />
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/set-password" element={<ResetPassword />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Department */}
-        <Route
-          path="/departments"
-          element={
-            <ProtectedRoute>
-              <DepartmentList />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/departments/create"
-          element={
-            <ProtectedRoute>
-              <CreateDepartment />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/departments/:departmentId/edit"
-          element={
-            <ProtectedRoute>
-              <UpdateDepartment />
-            </ProtectedRoute>
-          }
-        />
+          {/* Employee */}
+          <Route
+            path="/employees"
+            element={
+              <ProtectedRoute>
+                <EmployeeList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employees/create"
+            element={
+              <ProtectedRoute>
+                <CreateEmployee />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employees/:employeeId"
+            element={
+              <ProtectedRoute>
+                <EmployeeDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employees/:employeeId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdateEmployee />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Position */}
+          {/* Department */}
+          <Route
+            path="/departments"
+            element={
+              <ProtectedRoute>
+                <DepartmentList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/departments/create"
+            element={
+              <ProtectedRoute>
+                <CreateDepartment />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/departments/:departmentId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdateDepartment />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="/positions"
-          element={
-            <ProtectedRoute>
-              <PositionList />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/positions/create"
-          element={
-            <ProtectedRoute>
-              <CreatePosition />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/positions/:positionId"
-          element={
-            <ProtectedRoute>
-              <UpdatePosition />
-            </ProtectedRoute>
-          }
-        />
+          {/* Position */}
 
-        {/* Request */}
-        <Route
-          path="/requests"
-          element={
-            <ProtectedRoute>
-              <RequestList />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/requests/create"
-          element={
-            <ProtectedRoute>
-              <CreateRequest />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/requests/my-requests"
-          element={
-            <ProtectedRoute>
-              <MyRequests />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/requests/:requestId/edit"
-          element={
-            <ProtectedRoute>
-              <UpdateRequest />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/requests/:requestId/review"
-          element={
-            <ProtectedRoute>
-              <ReviewRequest />
-            </ProtectedRoute>
-          }
-        />
+          <Route
+            path="/positions"
+            element={
+              <ProtectedRoute>
+                <PositionList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/positions/create"
+            element={
+              <ProtectedRoute>
+                <CreatePosition />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/positions/:positionId"
+            element={
+              <ProtectedRoute>
+                <UpdatePosition />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Preformance Review */}
-        <Route
-          path="/preformance-reviews"
-          element={
-            <ProtectedRoute>
-              <PreformanceReviewList />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/preformance-reviews/create"
-          element={
-            <ProtectedRoute>
-              <CreatePreformanceReview />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/preformance-reviews/my-reviews"
-          element={
-            <ProtectedRoute>
-              <ShowMyPreformanceReview />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/preformance-reviews/:reviewId"
-          element={
-            <ProtectedRoute>
-              <PreformanceReviewDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/preformance-reviews/:reviewId/edit"
-          element={
-            <ProtectedRoute>
-              <UpdatePreformanceReview />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
+          {/* Request */}
+          <Route
+            path="/requests"
+            element={
+              <ProtectedRoute>
+                <RequestList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/requests/create"
+            element={
+              <ProtectedRoute>
+                <CreateRequest />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/requests/my-requests"
+            element={
+              <ProtectedRoute>
+                <MyRequests />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/requests/:requestId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdateRequest />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/requests/:requestId/review"
+            element={
+              <ProtectedRoute>
+                <ReviewRequest />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Preformance Review */}
+          <Route
+            path="/preformance-reviews"
+            element={
+              <ProtectedRoute>
+                <PreformanceReviewList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/preformance-reviews/create"
+            element={
+              <ProtectedRoute>
+                <CreatePreformanceReview />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/preformance-reviews/my-reviews"
+            element={
+              <ProtectedRoute>
+                <ShowMyPreformanceReview />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/preformance-reviews/:reviewId"
+            element={
+              <ProtectedRoute>
+                <PreformanceReviewDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/preformance-reviews/:reviewId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdatePreformanceReview />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </main>
     </div>
   );
 }
