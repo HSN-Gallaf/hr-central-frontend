@@ -47,7 +47,7 @@ const PreformanceReviewDetails = () => {
 
       <p>Comments: {review.comments}</p>
 
-      <Link to={`/performance-reviews/${review._id}/edit`}>Edit Review</Link>
+      <Link to={`/preformance-reviews/${review._id}/edit`}>Edit Review</Link>
     </div>
   );
 };
