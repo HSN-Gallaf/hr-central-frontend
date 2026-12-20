@@ -12,6 +12,14 @@ const getAllEmployees = async () => {
   return response.data;
 };
 
+const searchEmployees = async (searchParam, departmentParams) => {
+  const response = await api.get(
+    `/employees?q=${searchParam}&department=${departmentParams}`,
+  );
+
+  return response.data;
+};
+
 const getOneEmployee = async (employeeId) => {
   const response = await api.get(`/employees/${employeeId}`);
 
@@ -29,4 +37,5 @@ export {
   getAllEmployees,
   getOneEmployee,
   updateOneEmployee,
+  searchEmployees,
 };
