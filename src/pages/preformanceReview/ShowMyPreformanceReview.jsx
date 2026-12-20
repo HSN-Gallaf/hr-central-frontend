@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getMyReviews } from "../../services/preformanceReviewService";
+import "./performanceReviews.css";
 
 const ShowMyPreformanceReview = () => {
   const [reviews, setReviews] = useState([]);
@@ -21,23 +22,54 @@ const ShowMyPreformanceReview = () => {
   }, []);
 
   return (
-    <div>
-      <h1>My Performance Reviews</h1>
-      {error}
+    <div className="container page">
+      <div className="review-page-header">
+        <div>
+          <h1>My Performance Reviews</h1>
+          <p>Review your past ratings, evaluation dates, and feedback.</p>
+        </div>
+      </div>
 
-      {reviews.length > 0
-        ? reviews.map((review) => (
-            <div key={review._id}>
-              <p>Rating: {review.rating}</p>
-              <p>Review From: {review.reviewFrom}</p>
-              <p>Review End: {review.reviewEnd}</p>
+      {error && <p className="review-list-error">{error}</p>}
 
-              <Link to={`/preformance-reviews/${review._id}`}>
-                View Details
-              </Link>
+      {reviews.length > 0 ? (
+        <div className="review-grid">
+          {reviews.map((review) => (
+            <div key={review._id} className="review-card">
+              <div className="review-card-header">
+                <h2>Performance Review</h2>
+                <span className="review-rating-badge">
+                  Rating: {review.rating}
+                </span>
+              </div>
+
+              <div className="review-card-details">
+                <p>
+                  <span>Review From</span>
+                  <strong>{review.reviewFrom || "—"}</strong>
+                </p>
+                <p>
+                  <span>Review End</span>
+                  <strong>{review.reviewEnd || "—"}</strong>
+                </p>
+              </div>
+
+              <div className="review-card-footer">
+                <Link
+                  to={`/preformance-reviews/${review._id}`}
+                  className="review-action-link"
+                >
+                  View Details
+                </Link>
+              </div>
             </div>
-          ))
-        : null}
+          ))}
+        </div>
+      ) : (
+        <div className="review-empty-state">
+          <p>No performance reviews assigned yet.</p>
+        </div>
+      )}
     </div>
   );
 };
