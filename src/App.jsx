@@ -24,6 +24,7 @@ import ReviewRequest from "./pages/request/ReviewRequest";
 import PreformanceReviewList from "./pages/preformanceReview/PreformanceReviewList";
 import CreatePreformanceReview from "./pages/preformanceReview/CreatePreformanceReview";
 import ShowMyPreformanceReview from "./pages/preformanceReview/ShowMyPreformanceReview";
+import PreformanceReviewDetails from "./pages/preformanceReview/PreformanceReviewDetails";
 
 function App() {
   return (
@@ -201,6 +202,14 @@ function App() {
           element={
             <ProtectedRoute>
               <ShowMyPreformanceReview />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/preformance-reviews/:reviewId"
+          element={
+            <ProtectedRoute>
+              <PreformanceReviewDetails />
             </ProtectedRoute>
           }
         />
