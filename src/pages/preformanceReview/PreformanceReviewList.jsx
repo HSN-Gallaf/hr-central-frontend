@@ -50,7 +50,7 @@ const PreformanceReviewList = () => {
               <p>Review From: {review.reviewFrom}</p>
               <p>Review End: {review.reviewEnd}</p>
 
-              <Link to={`/performance-reviews/${review._id}`}>
+              <Link to={`/preformance-reviews/${review._id}`}>
                 View Details
               </Link>
 

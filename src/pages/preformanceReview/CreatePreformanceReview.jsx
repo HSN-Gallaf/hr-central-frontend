@@ -45,7 +45,7 @@ const CreatePreformanceReview = () => {
         weaknesses: formData.weaknesses.split(",").map((item) => item.trim()),
       });
 
-      navigate("/performance-reviews");
+      navigate("/preformance-reviews");
     } catch (err) {
       setError(err?.response?.data?.message);
     }
