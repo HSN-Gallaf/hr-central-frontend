@@ -67,6 +67,20 @@
   font-family: inherit;
 }
 
+.sidebar-group {
+  display: grid;
+  gap: 4px;
+}
+
+.sidebar-group-label {
+  padding: 6px 13px 2px;
+  color: #85827b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 768px) {
@@ -95,5 +109,11 @@
   .sidebar-link {
     justify-content: center;
     padding: 12px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-group-label {
+    display: none;
   }
 }
