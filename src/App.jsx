@@ -34,7 +34,7 @@ function App() {
 
       <main className="main-content">
         <Routes>
-          <Route path="/" element={<Homepage />} />
+          {/* <Route path="/" element={<Homepage />} /> */}
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/set-password" element={<ResetPassword />} />

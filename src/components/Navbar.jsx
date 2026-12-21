@@ -20,9 +20,9 @@ function Navbar() {
       <div className="sidebar-links">
         <div className="sidebar-group">
           <span className="sidebar-group-label">Main</span>
-          <Link to="/" className="sidebar-link">
+          {/* <Link to="/" className="sidebar-link">
             Homepage
-          </Link>
+          </Link> */}
 
           {user && isManagement && (
             <Link to="/dashboard" className="sidebar-link">
