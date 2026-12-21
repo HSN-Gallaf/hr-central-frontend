@@ -20,53 +20,76 @@ const ResetPassword = () => {
 
   async function handleSubmit(event) {
     event.preventDefault();
-  }
-  async function handleSubmit(event) {
-    event.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
     try {
-      const response = await resetPassword(formData);
+      setSubmitting(true);
+      await resetPassword({
+        ...formData,
+        token: formData.token || linkToken,
+      });
 
       navigate("/sign-in");
     } catch (err) {
       console.log(`Error: ${err}`);
-      setError(err?.response?.data?.message);
+      setError(err?.response?.data?.message || "Failed to reset password.");
+      setSubmitting(false);
     }
   }
 
   return (
-    <main>
-      <h1>Reset Password</h1>
-      <p className="error">{error}</p>
-      <form autoComplete="off" onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="password">Password:</label>
-          <input
-            type="password"
-            autoComplete="off"
-            id="password"
-            value={formData.password}
-            name="password"
-            onChange={handleChange}
-            required
-          />
+    <main className="container page auth-page">
+      <div className="auth-card">
+        <div className="auth-header">
+          <span className="auth-eyebrow">HR Central</span>
+          <h1>Reset Password</h1>
+          <p>Choose a new password for your account.</p>
         </div>
-        <div>
-          <label htmlFor="confirmPassword">Confirm Password:</label>
-          <input
-            type="password"
-            autoComplete="off"
-            id="confirmPassword"
-            value={formData.confirmPassword}
-            name="confirmPassword"
-            onChange={handleChange}
-            required
-          />
+
+        <form className="auth-form" autoComplete="off" onSubmit={handleSubmit}>
+          {error && <p className="error">{error}</p>}
+
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <input
+              type="password"
+              autoComplete="off"
+              id="password"
+              value={formData.password}
+              name="password"
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              autoComplete="off"
+              id="confirmPassword"
+              value={formData.confirmPassword}
+              name="confirmPassword"
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="auth-actions">
+            <button type="submit" className="btn-primary" disabled={submitting}>
+              {submitting ? "Resetting..." : "Reset Password"}
+            </button>
+          </div>
+        </form>
+
+        <div className="auth-footer">
+          Remembered your password? <Link to="/sign-in">Sign In</Link>
         </div>
-        <div>
-          <button>Reset Password</button>
-          <button onClick={() => navigate("/")}>Cancel</button>
-        </div>
-      </form>
+      </div>
     </main>
   );
 };
