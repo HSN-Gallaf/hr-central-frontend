@@ -4,10 +4,17 @@ import {
   deleteOneVacancy,
   getOneVacancy,
 } from "../../services/jobVacancyService";
+import { useAuth } from "../../context/AuthContext";
+
+const MANAGEMENT_ROLES = ["admin", "hr", "manager"];
 
 const VacancyDetails = () => {
   const { vacancyId } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
+
+  const role = user?.role?.toLowerCase();
+  const isManagement = MANAGEMENT_ROLES.includes(role);
 
   const [vacancy, setVacancy] = useState({
     title: "",
@@ -57,10 +64,16 @@ const VacancyDetails = () => {
 
         <div>
           <Link to="/job-vacancies">Back to List</Link>
-          <Link to={`/job-vacancies/${vacancy._id}/edit`}>Edit Vacancy</Link>
-          <button type="button" onClick={handleDelete}>
-            Delete Vacancy
-          </button>
+          {isManagement && (
+            <>
+              <Link to={`/job-vacancies/${vacancy._id}/edit`}>
+                Edit Vacancy
+              </Link>
+              <button type="button" onClick={handleDelete}>
+                Delete Vacancy
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -97,22 +110,24 @@ const VacancyDetails = () => {
           </div>
         </div>
 
-        <div>
-          <h2>Candidates ({vacancy.candidates?.length || 0})</h2>
-          {vacancy.candidates?.length > 0 ? (
-            <ul>
-              {vacancy.candidates.map((candidate) => (
-                <li key={candidate._id || candidate}>
-                  {candidate.firstName
-                    ? `${candidate.firstName} ${candidate.lastName} (${candidate.email})`
-                    : candidate}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>No candidates yet.</p>
-          )}
-        </div>
+        {isManagement && (
+          <div>
+            <h2>Candidates ({vacancy.candidates?.length || 0})</h2>
+            {vacancy.candidates?.length > 0 ? (
+              <ul>
+                {vacancy.candidates.map((candidate) => (
+                  <li key={candidate._id || candidate}>
+                    {candidate.firstName
+                      ? `${candidate.firstName} ${candidate.lastName} (${candidate.email})`
+                      : candidate}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No candidates yet.</p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

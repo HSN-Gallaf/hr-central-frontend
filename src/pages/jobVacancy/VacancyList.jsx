@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllVacancies } from "../../services/jobVacancyService";
+import { useAuth } from "../../context/AuthContext";
+
+const MANAGEMENT_ROLES = ["admin", "hr", "manager"];
 
 const VacancyList = () => {
+  const { user } = useAuth();
+  const role = user?.role?.toLowerCase();
+  const isManagement = MANAGEMENT_ROLES.includes(role);
+
   const [vacancies, setVacancies] = useState([]);
   const [error, setError] = useState("");
 
@@ -27,7 +34,9 @@ const VacancyList = () => {
           <p>Browse open roles and manage applicants.</p>
         </div>
 
-        <Link to="/job-vacancies/create">+ Create Vacancy</Link>
+        {isManagement && (
+          <Link to="/job-vacancies/create">+ Create Vacancy</Link>
+        )}
       </div>
 
       {error && <p>{error}</p>}
