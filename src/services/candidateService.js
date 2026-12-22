@@ -25,7 +25,7 @@ const updateOneCandidate = async (candidateId, formData) => {
 };
 
 const updateCandidateStatus = async (candidateId, statusData) => {
-  const response = await api.patch(
+  const response = await api.put(
     `/candidates/${candidateId}/status`,
     statusData,
   );
