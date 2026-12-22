@@ -27,6 +27,10 @@ import ShowMyPreformanceReview from "./pages/preformanceReview/ShowMyPreformance
 import PreformanceReviewDetails from "./pages/preformanceReview/PreformanceReviewDetails";
 import UpdatePreformanceReview from "./pages/preformanceReview/UpdatePreformanceReview";
 import "./App.css";
+import VacancyList from "./pages/jobVacancy/VacancyList";
+import CreateVacancy from "./pages/jobVacancy/CreateVacancy";
+import VacancyDetails from "./pages/jobVacancy/VacancyDetails";
+import UpdateVacancy from "./pages/jobVacancy/UpdateVacancy";
 function App() {
   return (
     <div className="app-layout">
@@ -214,6 +218,40 @@ function App() {
             element={
               <ProtectedRoute>
                 <UpdatePreformanceReview />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Job Vacancies */}
+          <Route
+            path="/job-vacancies"
+            element={
+              <ProtectedRoute>
+                <VacancyList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/job-vacancies/create"
+            element={
+              <ProtectedRoute>
+                <CreateVacancy />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/job-vacancies/:vacancyId"
+            element={
+              <ProtectedRoute>
+                <VacancyDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/job-vacancies/:vacancyId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdateVacancy />
               </ProtectedRoute>
             }
           />
