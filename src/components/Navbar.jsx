@@ -64,6 +64,7 @@ function Navbar() {
               <Link to="/job-vacancies" className="sidebar-link">
                 Job Vacancies
               </Link>
+
               <Link to="/interviews" className="sidebar-link">
                 Interviews
               </Link>
@@ -102,6 +103,9 @@ function Navbar() {
               <span className="sidebar-group-label">Recruitment</span>
               <Link to="/job-vacancies" className="sidebar-link">
                 Job Vacancies
+              </Link>
+              <Link to="/candidates/my-applications" className="sidebar-link">
+                My Applications
               </Link>
             </div>
 

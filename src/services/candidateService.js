@@ -39,6 +39,12 @@ const deleteOneCandidate = async (candidateId) => {
   return response.data;
 };
 
+const getMyCandidates = async () => {
+  const response = await api.get("/candidates/my-candidates");
+
+  return response.data;
+};
+
 export {
   createOneCandidate,
   getAllCandidates,
@@ -46,4 +52,5 @@ export {
   updateOneCandidate,
   updateCandidateStatus,
   deleteOneCandidate,
+  getMyCandidates,
 };

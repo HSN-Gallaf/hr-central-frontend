@@ -35,6 +35,10 @@ import InterviewList from "./pages/interview/InterviewList";
 import CreateInterview from "./pages/interview/CreateInterview";
 import InterviewDetails from "./pages/interview/InterviewDetails";
 import UpdateInterview from "./pages/interview/UpdateInterview";
+import CreateCandidate from "./pages/candidate/CreateCandidate";
+import MyApplications from "./pages/candidate/MyApplications";
+import CandidateDetails from "./pages/candidate/CandidateDetails";
+import UpdateCandidate from "./pages/candidate/UpdateCandidate";
 function App() {
   return (
     <div className="app-layout">
@@ -290,6 +294,40 @@ function App() {
             element={
               <ProtectedRoute>
                 <UpdateInterview />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Candidates */}
+          <Route
+            path="/candidates/create"
+            element={
+              <ProtectedRoute>
+                <CreateCandidate />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/candidates/my-applications"
+            element={
+              <ProtectedRoute>
+                <MyApplications />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/candidates/:candidateId"
+            element={
+              <ProtectedRoute>
+                <CandidateDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/candidates/:candidateId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdateCandidate />
               </ProtectedRoute>
             }
           />

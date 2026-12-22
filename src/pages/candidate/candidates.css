@@ -1,0 +1,465 @@
+/* ---------- Candidate Page Header ---------- */
+
+.candidate-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.candidate-page-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  color: var(--ink, #282521);
+}
+
+.candidate-page-header p {
+  margin: 0;
+  color: var(--muted, #85827b);
+  font-size: 0.95rem;
+}
+
+.candidate-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.candidate-header-actions .btn-primary,
+.candidate-header-actions .btn-secondary,
+.candidate-header-actions .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.candidate-header-actions .btn-primary {
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+}
+
+.candidate-header-actions .btn-primary:hover {
+  background: #90632c;
+}
+
+.candidate-header-actions .btn-secondary {
+  color: #393630;
+  background: var(--bg, #f4f1e9);
+  border: 1px solid var(--line, #e5e2dc);
+}
+
+.candidate-header-actions .btn-secondary:hover {
+  background: #eae5db;
+}
+
+.candidate-header-actions .btn-danger {
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+  border: 1px solid #ebc3bf;
+}
+
+.candidate-header-actions .btn-danger:hover {
+  background: #efd0cd;
+}
+
+/* ---------- Candidate Forms (Create / Status Update) ---------- */
+
+.candidate-form-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 32px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  box-shadow: var(--shadow, 0 2px 8px rgba(31, 27, 24, 0.04));
+}
+
+.candidate-form {
+  display: grid;
+  gap: 28px;
+}
+
+.candidate-form-section {
+  display: grid;
+  gap: 20px;
+}
+
+.candidate-section-header {
+  margin-bottom: 4px;
+}
+
+.candidate-section-header h2 {
+  margin: 0 0 6px;
+  color: var(--ink, #282521);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.candidate-section-header p {
+  margin: 0;
+  color: var(--muted, #85827b);
+  font-size: 0.88rem;
+}
+
+.candidate-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.candidate-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.candidate-form .field label {
+  color: #393630;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.candidate-form .field input,
+.candidate-form .field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  color: var(--ink, #282521);
+  background: #faf9f6;
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.candidate-form .field input:focus,
+.candidate-form .field select:focus {
+  border-color: #b98a4b;
+  box-shadow: 0 0 0 3px rgba(185, 138, 75, 0.12);
+}
+
+.candidate-form .field select {
+  cursor: pointer;
+}
+
+.candidate-form .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.candidate-form .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.candidate-form .btn-primary:hover {
+  background: #90632c;
+}
+
+.candidate-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+  border: 1px solid #ebc3bf;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Status Badges ---------- */
+
+.candidate-status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.candidate-status-badge.is-applied {
+  color: var(--warning-text, #a9782f);
+  background: var(--warning-bg, #f6e8cd);
+}
+
+.candidate-status-badge.is-hired {
+  color: var(--success-text, #43866a);
+  background: var(--success-bg, #d9f1e6);
+}
+
+.candidate-status-badge.is-rejected {
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+}
+
+/* ---------- Candidate Details ---------- */
+
+.candidate-details-layout {
+  display: grid;
+  gap: 20px;
+  max-width: 920px;
+}
+
+.candidate-details-card {
+  display: grid;
+  gap: 20px;
+  padding: 28px 32px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  box-shadow: var(--shadow, 0 2px 8px rgba(31, 27, 24, 0.04));
+}
+
+.candidate-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.candidate-card-header h2,
+.candidate-details-card h2 {
+  margin: 0;
+  color: var(--ink, #282521);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.candidate-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.candidate-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #faf9f6;
+  border: 1px solid #eeeae2;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.candidate-detail-item span {
+  color: var(--muted, #85827b);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.candidate-detail-item strong {
+  color: var(--ink, #282521);
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.candidate-status-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.candidate-status-form .field {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* ---------- My Applications List ---------- */
+
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.candidate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  box-shadow: var(--shadow, 0 2px 8px rgba(31, 27, 24, 0.04));
+}
+
+.candidate-card-details {
+  display: grid;
+  gap: 10px;
+}
+
+.candidate-card-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0ede6;
+  font-size: 0.9rem;
+}
+
+.candidate-card-details p:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.candidate-card-details span {
+  color: var(--muted, #85827b);
+  flex-shrink: 0;
+}
+
+.candidate-card-details strong {
+  color: var(--ink, #282521);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+
+.candidate-card-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.candidate-action-link,
+.candidate-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  color: #393630;
+  background: var(--bg, #f4f1e9);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.candidate-action-link:hover,
+.candidate-action-btn:hover {
+  background: #eae5db;
+}
+
+.candidate-action-btn.is-danger {
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+  border-color: #ebc3bf;
+}
+
+.candidate-action-btn.is-danger:hover {
+  background: #efd0cd;
+}
+
+.candidate-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 24px;
+  color: var(--muted, #85827b);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  text-align: center;
+}
+
+.candidate-empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.candidate-empty-state .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.candidate-empty-state .btn-primary:hover {
+  background: #90632c;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .candidate-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .candidate-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .candidate-header-actions .btn-primary,
+  .candidate-header-actions .btn-secondary,
+  .candidate-header-actions .btn-danger {
+    width: 100%;
+  }
+
+  .candidate-form-card,
+  .candidate-details-card {
+    padding: 20px;
+  }
+
+  .candidate-form .form-row,
+  .candidate-details-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .candidate-form .btn-primary,
+  .candidate-status-form .btn-primary {
+    width: 100%;
+  }
+}

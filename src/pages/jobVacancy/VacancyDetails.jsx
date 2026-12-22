@@ -23,6 +23,7 @@ const VacancyDetails = () => {
 
   const role = user?.role?.toLowerCase();
   const isManagement = MANAGEMENT_ROLES.includes(role);
+  const isJobSeeker = role === "job-seeker";
 
   const [vacancy, setVacancy] = useState({
     title: "",
@@ -74,6 +75,14 @@ const VacancyDetails = () => {
           <Link to="/job-vacancies" className="btn-secondary">
             Back to List
           </Link>
+          {isJobSeeker && (
+            <Link
+              to={`/candidates/create?vacancyId=${vacancy._id}`}
+              className="btn-primary"
+            >
+              Apply
+            </Link>
+          )}
           {isManagement && (
             <>
               <Link
