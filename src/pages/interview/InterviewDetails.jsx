@@ -4,6 +4,14 @@ import {
   deleteOneInterview,
   getOneInterview,
 } from "../../services/interviewService";
+import "./interviews.css";
+
+const getStatusBadgeClass = (status) => {
+  if (status === "completed") return "is-completed";
+  if (status === "cancelled") return "is-cancelled";
+  if (status === "no-show") return "is-no-show";
+  return "is-scheduled";
+};
 
 const InterviewDetails = () => {
   const { interviewId } = useParams();
@@ -44,8 +52,8 @@ const InterviewDetails = () => {
   }, [interviewId]);
 
   return (
-    <div>
-      <div>
+    <div className="container page">
+      <div className="interview-page-header">
         <div>
           <h1>Interview Details</h1>
           <p>
@@ -56,66 +64,83 @@ const InterviewDetails = () => {
           </p>
         </div>
 
-        <div>
-          <Link to="/interviews">Back to List</Link>
-          <Link to={`/interviews/${interview._id}/edit`}>Edit Interview</Link>
-          <button type="button" onClick={handleDelete}>
+        <div className="interview-header-actions">
+          <Link to="/interviews" className="btn-secondary">
+            Back to List
+          </Link>
+          <Link
+            to={`/interviews/${interview._id}/edit`}
+            className="btn-primary"
+          >
+            Edit Interview
+          </Link>
+          <button type="button" className="btn-danger" onClick={handleDelete}>
             Delete Interview
           </button>
         </div>
       </div>
 
-      {error && <p>{error}</p>}
+      {error && <p className="interview-error">{error}</p>}
 
-      <div>
-        <div>
-          <h2>Overview</h2>
+      <div className="interview-details-layout">
+        <div className="interview-details-card">
+          <div className="interview-card-header">
+            <h2>Overview</h2>
+            {interview.status && (
+              <span
+                className={`interview-status-badge ${getStatusBadgeClass(
+                  interview.status,
+                )}`}
+              >
+                {interview.status}
+              </span>
+            )}
+          </div>
 
-          <div>
-            <div>
+          <div className="interview-details-grid">
+            <div className="interview-detail-item">
               <span>Candidate</span>
               <strong>
                 {interview.candidate?.firstName} {interview.candidate?.lastName}
               </strong>
             </div>
-            <div>
+            <div className="interview-detail-item">
               <span>Job Vacancy</span>
-              <strong>{interview.jobVacancy?.title}</strong>
+              <strong>{interview.jobVacancy?.title || "—"}</strong>
             </div>
-            <div>
+            <div className="interview-detail-item">
               <span>Interviewer</span>
               <strong>
                 {interview.interviewer?.username ||
                   interview.interviewer?.email ||
-                  interview.interviewer?._id}
+                  interview.interviewer?._id ||
+                  "—"}
               </strong>
             </div>
-            <div>
-              <span>Date & Time</span>
+            <div className="interview-detail-item">
+              <span>Date &amp; Time</span>
               <strong>
                 {interview.date
                   ? new Date(interview.date).toLocaleString()
-                  : ""}
+                  : "—"}
               </strong>
             </div>
-            <div>
+            <div className="interview-detail-item">
               <span>Interview Type</span>
-              <strong>{interview.interviewType}</strong>
+              <strong>{interview.interviewType || "—"}</strong>
             </div>
-            <div>
+            <div className="interview-detail-item">
               <span>Location / Link</span>
-              <strong>{interview.location}</strong>
-            </div>
-            <div>
-              <span>Status</span>
-              <strong>{interview.status}</strong>
+              <strong>{interview.location || "—"}</strong>
             </div>
           </div>
         </div>
 
-        <div>
+        <div className="interview-details-card">
           <h2>Feedback</h2>
-          <p>{interview.feedback || "No feedback added yet."}</p>
+          <p className="interview-feedback">
+            {interview.feedback || "No feedback added yet."}
+          </p>
         </div>
       </div>
     </div>

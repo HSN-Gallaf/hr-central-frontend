@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllInterviews } from "../../services/interviewService";
+import "./interviews.css";
+
+const getStatusBadgeClass = (status) => {
+  if (status === "completed") return "is-completed";
+  if (status === "cancelled") return "is-cancelled";
+  if (status === "no-show") return "is-no-show";
+  return "is-scheduled";
+};
 
 const InterviewList = () => {
   const [interviews, setInterviews] = useState([]);
@@ -20,59 +28,73 @@ const InterviewList = () => {
   }, []);
 
   return (
-    <div>
-      <div>
+    <div className="container page">
+      <div className="interview-page-header">
         <div>
           <h1>Interviews</h1>
           <p>View and manage scheduled candidate interviews.</p>
         </div>
 
-        <Link to="/interviews/create">+ Create Interview</Link>
+        <div className="interview-header-actions">
+          <Link to="/interviews/create" className="btn-primary">
+            + Create Interview
+          </Link>
+        </div>
       </div>
 
-      {error && <p>{error}</p>}
+      {error && <p className="interview-error">{error}</p>}
 
       {interviews.length > 0 ? (
-        <div>
+        <div className="interview-grid">
           {interviews.map((interview) => (
-            <div key={interview._id}>
-              <div>
+            <div key={interview._id} className="interview-card">
+              <div className="interview-card-header">
                 <h2>
                   {interview.candidate?.firstName}{" "}
                   {interview.candidate?.lastName}
                 </h2>
-                <span>{interview.status}</span>
+                <span
+                  className={`interview-status-badge ${getStatusBadgeClass(
+                    interview.status,
+                  )}`}
+                >
+                  {interview.status}
+                </span>
               </div>
 
-              <div>
+              <div className="interview-card-details">
                 <p>
-                  <span>Job Vacancy: </span>
-                  <strong>{interview.jobVacancy?.title}</strong>
+                  <span>Job Vacancy</span>
+                  <strong>{interview.jobVacancy?.title || "—"}</strong>
                 </p>
                 <p>
-                  <span>Interviewer: </span>
+                  <span>Interviewer</span>
                   <strong>
                     {interview.interviewer?.username ||
                       interview.interviewer?.email ||
-                      interview.interviewer?._id}
+                      interview.interviewer?._id ||
+                      "—"}
                   </strong>
                 </p>
                 <p>
-                  <span>Date: </span>
+                  <span>Date</span>
                   <strong>
                     {interview.date
                       ? new Date(interview.date).toLocaleString()
-                      : ""}
+                      : "—"}
                   </strong>
                 </p>
                 <p>
-                  <span>Type: </span>
-                  <strong>{interview.interviewType}</strong>
+                  <span>Type</span>
+                  <strong>{interview.interviewType || "—"}</strong>
                 </p>
               </div>
 
-              <div>
-                <Link to={`/interviews/${interview._id}`}>
+              <div className="interview-card-footer">
+                <Link
+                  to={`/interviews/${interview._id}`}
+                  className="interview-action-link"
+                >
                   See Interview Details
                 </Link>
               </div>
@@ -80,7 +102,7 @@ const InterviewList = () => {
           ))}
         </div>
       ) : (
-        <div>
+        <div className="interview-empty-state">
           <p>No interviews found.</p>
         </div>
       )}
