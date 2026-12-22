@@ -1,0 +1,475 @@
+/* ---------- Job Vacancy Page Header ---------- */
+
+.vacancy-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vacancy-page-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  color: var(--ink, #282521);
+}
+
+.vacancy-page-header p {
+  margin: 0;
+  color: var(--muted, #85827b);
+  font-size: 0.95rem;
+}
+
+.vacancy-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.vacancy-header-actions .btn-primary,
+.vacancy-header-actions .btn-secondary,
+.vacancy-header-actions .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.vacancy-header-actions .btn-primary {
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+}
+
+.vacancy-header-actions .btn-primary:hover {
+  background: #90632c;
+}
+
+.vacancy-header-actions .btn-secondary {
+  color: #393630;
+  background: var(--bg, #f4f1e9);
+  border: 1px solid var(--line, #e5e2dc);
+}
+
+.vacancy-header-actions .btn-secondary:hover {
+  background: #eae5db;
+}
+
+.vacancy-header-actions .btn-danger {
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+  border: 1px solid #ebc3bf;
+}
+
+.vacancy-header-actions .btn-danger:hover {
+  background: #efd0cd;
+}
+
+/* ---------- Vacancy Forms (Create & Update) ---------- */
+
+.vacancy-form-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 32px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  box-shadow: var(--shadow, 0 2px 8px rgba(31, 27, 24, 0.04));
+}
+
+.vacancy-form {
+  display: grid;
+  gap: 28px;
+}
+
+.vacancy-form-section {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line, #e5e2dc);
+}
+
+.vacancy-form-section:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.vacancy-section-header {
+  margin-bottom: 4px;
+}
+
+.vacancy-section-header h2 {
+  margin: 0 0 6px;
+  color: var(--ink, #282521);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.vacancy-section-header p {
+  margin: 0;
+  color: var(--muted, #85827b);
+  font-size: 0.88rem;
+}
+
+.vacancy-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vacancy-form .form-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vacancy-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vacancy-form .field label {
+  color: #393630;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.vacancy-form .field input,
+.vacancy-form .field select,
+.vacancy-form .field textarea {
+  width: 100%;
+  padding: 0 12px;
+  color: var(--ink, #282521);
+  background: #faf9f6;
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.vacancy-form .field input,
+.vacancy-form .field select {
+  height: 44px;
+}
+
+.vacancy-form .field textarea {
+  min-height: 110px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.vacancy-form .field input:focus,
+.vacancy-form .field select:focus,
+.vacancy-form .field textarea:focus {
+  border-color: #b98a4b;
+  box-shadow: 0 0 0 3px rgba(185, 138, 75, 0.12);
+}
+
+.vacancy-form .field select {
+  cursor: pointer;
+}
+
+.vacancy-form .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vacancy-form .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  color: #ffffff;
+  background: #a97837;
+  border: 1px solid #a97837;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.vacancy-form .btn-primary:hover {
+  background: #90632c;
+}
+
+.vacancy-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+  border: 1px solid #ebc3bf;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Vacancy List ---------- */
+
+.vacancy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.vacancy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  box-shadow: var(--shadow, 0 2px 8px rgba(31, 27, 24, 0.04));
+}
+
+.vacancy-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vacancy-card-header h2 {
+  margin: 0;
+  color: var(--ink, #282521);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.vacancy-status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.vacancy-status-badge.is-open {
+  color: var(--success-text, #43866a);
+  background: var(--success-bg, #d9f1e6);
+}
+
+.vacancy-status-badge.is-paused {
+  color: var(--warning-text, #a9782f);
+  background: var(--warning-bg, #f6e8cd);
+}
+
+.vacancy-status-badge.is-closed {
+  color: var(--danger-text, #b65b52);
+  background: var(--danger-bg, #f6dedc);
+}
+
+.vacancy-status-badge.is-draft {
+  color: #393630;
+  background: var(--bg, #f4f1e9);
+}
+
+.vacancy-card-details {
+  display: grid;
+  gap: 10px;
+}
+
+.vacancy-card-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0ede6;
+  font-size: 0.9rem;
+}
+
+.vacancy-card-details p:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.vacancy-card-details span {
+  color: var(--muted, #85827b);
+  flex-shrink: 0;
+}
+
+.vacancy-card-details strong {
+  color: var(--ink, #282521);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+
+.vacancy-card-footer {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.vacancy-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 14px;
+  color: #393630;
+  background: var(--bg, #f4f1e9);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.vacancy-action-link:hover {
+  background: #eae5db;
+}
+
+.vacancy-empty-state {
+  padding: 40px 24px;
+  color: var(--muted, #85827b);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  text-align: center;
+}
+
+.vacancy-empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Vacancy Details ---------- */
+
+.vacancy-details-layout {
+  display: grid;
+  gap: 20px;
+  max-width: 920px;
+}
+
+.vacancy-details-card {
+  display: grid;
+  gap: 20px;
+  padding: 28px 32px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5e2dc);
+  border-radius: var(--radius, 14px);
+  box-shadow: var(--shadow, 0 2px 8px rgba(31, 27, 24, 0.04));
+}
+
+.vacancy-details-card h2 {
+  margin: 0;
+  color: var(--ink, #282521);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.vacancy-description {
+  margin: 0;
+  color: #393630;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.vacancy-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.vacancy-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #faf9f6;
+  border: 1px solid #eeeae2;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.vacancy-detail-item span {
+  color: var(--muted, #85827b);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.vacancy-detail-item strong {
+  color: var(--ink, #282521);
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.vacancy-candidate-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.vacancy-candidate-list li {
+  padding: 12px 16px;
+  color: var(--ink, #282521);
+  background: #faf9f6;
+  border: 1px solid #eeeae2;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .vacancy-form .form-row--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .vacancy-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vacancy-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vacancy-header-actions .btn-primary,
+  .vacancy-header-actions .btn-secondary,
+  .vacancy-header-actions .btn-danger {
+    width: 100%;
+  }
+
+  .vacancy-form-card,
+  .vacancy-details-card {
+    padding: 20px;
+  }
+
+  .vacancy-form .form-row,
+  .vacancy-details-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .vacancy-form .btn-primary {
+    width: 100%;
+  }
+}

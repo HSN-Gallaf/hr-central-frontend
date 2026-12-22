@@ -5,8 +5,16 @@ import {
   getOneVacancy,
 } from "../../services/jobVacancyService";
 import { useAuth } from "../../context/AuthContext";
+import "./jobVacancies.css";
 
 const MANAGEMENT_ROLES = ["admin", "hr", "manager"];
+
+const getStatusBadgeClass = (status) => {
+  if (status === "open") return "is-open";
+  if (status === "paused") return "is-paused";
+  if (status === "closed") return "is-closed";
+  return "is-draft";
+};
 
 const VacancyDetails = () => {
   const { vacancyId } = useParams();
@@ -52,8 +60,8 @@ const VacancyDetails = () => {
   }, [vacancyId]);
 
   return (
-    <div>
-      <div>
+    <div className="container page">
+      <div className="vacancy-page-header">
         <div>
           <h1>Vacancy Details</h1>
           <p>
@@ -62,14 +70,23 @@ const VacancyDetails = () => {
           </p>
         </div>
 
-        <div>
-          <Link to="/job-vacancies">Back to List</Link>
+        <div className="vacancy-header-actions">
+          <Link to="/job-vacancies" className="btn-secondary">
+            Back to List
+          </Link>
           {isManagement && (
             <>
-              <Link to={`/job-vacancies/${vacancy._id}/edit`}>
+              <Link
+                to={`/job-vacancies/${vacancy._id}/edit`}
+                className="btn-primary"
+              >
                 Edit Vacancy
               </Link>
-              <button type="button" onClick={handleDelete}>
+              <button
+                type="button"
+                className="btn-danger"
+                onClick={handleDelete}
+              >
                 Delete Vacancy
               </button>
             </>
@@ -77,31 +94,41 @@ const VacancyDetails = () => {
         </div>
       </div>
 
-      {error && <p>{error}</p>}
+      {error && <p className="vacancy-error">{error}</p>}
 
-      <div>
-        <div>
-          <h2>Overview</h2>
-          <p>{vacancy.description}</p>
+      <div className="vacancy-details-layout">
+        <div className="vacancy-details-card">
+          <div className="vacancy-card-header">
+            <h2>Overview</h2>
+            {vacancy.status && (
+              <span
+                className={`vacancy-status-badge ${getStatusBadgeClass(
+                  vacancy.status,
+                )}`}
+              >
+                {vacancy.status}
+              </span>
+            )}
+          </div>
 
-          <div>
-            <div>
+          <p className="vacancy-description">
+            {vacancy.description || "No description provided."}
+          </p>
+
+          <div className="vacancy-details-grid">
+            <div className="vacancy-detail-item">
               <span>Position</span>
-              <strong>{vacancy.position?.title}</strong>
+              <strong>{vacancy.position?.title || "—"}</strong>
             </div>
-            <div>
+            <div className="vacancy-detail-item">
               <span>Employment Type</span>
-              <strong>{vacancy.employmentType}</strong>
+              <strong>{vacancy.employmentType || "—"}</strong>
             </div>
-            <div>
-              <span>Status</span>
-              <strong>{vacancy.status}</strong>
-            </div>
-            <div>
+            <div className="vacancy-detail-item">
               <span>Available Slots</span>
-              <strong>{vacancy.availableSlots}</strong>
+              <strong>{vacancy.availableSlots ?? 0}</strong>
             </div>
-            <div>
+            <div className="vacancy-detail-item">
               <span>Salary Range</span>
               <strong>
                 {vacancy.minSalary} - {vacancy.maxSalary}
@@ -111,10 +138,10 @@ const VacancyDetails = () => {
         </div>
 
         {isManagement && (
-          <div>
+          <div className="vacancy-details-card">
             <h2>Candidates ({vacancy.candidates?.length || 0})</h2>
             {vacancy.candidates?.length > 0 ? (
-              <ul>
+              <ul className="vacancy-candidate-list">
                 {vacancy.candidates.map((candidate) => (
                   <li key={candidate._id || candidate}>
                     {candidate.firstName
@@ -124,7 +151,7 @@ const VacancyDetails = () => {
                 ))}
               </ul>
             ) : (
-              <p>No candidates yet.</p>
+              <p className="vacancy-description">No candidates yet.</p>
             )}
           </div>
         )}

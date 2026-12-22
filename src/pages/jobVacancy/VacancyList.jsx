@@ -2,8 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllVacancies } from "../../services/jobVacancyService";
 import { useAuth } from "../../context/AuthContext";
+import "./jobVacancies.css";
 
 const MANAGEMENT_ROLES = ["admin", "hr", "manager"];
+
+const getStatusBadgeClass = (status) => {
+  if (status === "open") return "is-open";
+  if (status === "paused") return "is-paused";
+  if (status === "closed") return "is-closed";
+  return "is-draft";
+};
 
 const VacancyList = () => {
   const { user } = useAuth();
@@ -27,50 +35,63 @@ const VacancyList = () => {
   }, []);
 
   return (
-    <div>
-      <div>
+    <div className="container page">
+      <div className="vacancy-page-header">
         <div>
           <h1>Job Vacancies</h1>
           <p>Browse open roles and manage applicants.</p>
         </div>
 
         {isManagement && (
-          <Link to="/job-vacancies/create">+ Create Vacancy</Link>
+          <div className="vacancy-header-actions">
+            <Link to="/job-vacancies/create" className="btn-primary">
+              + Create Vacancy
+            </Link>
+          </div>
         )}
       </div>
 
-      {error && <p>{error}</p>}
+      {error && <p className="vacancy-error">{error}</p>}
 
       {vacancies.length > 0 ? (
-        <div>
+        <div className="vacancy-grid">
           {vacancies.map((vacancy) => (
-            <div key={vacancy._id}>
-              <div>
+            <div key={vacancy._id} className="vacancy-card">
+              <div className="vacancy-card-header">
                 <h2>{vacancy.title}</h2>
-                <span>{vacancy.status}</span>
+                <span
+                  className={`vacancy-status-badge ${getStatusBadgeClass(
+                    vacancy.status,
+                  )}`}
+                >
+                  {vacancy.status}
+                </span>
               </div>
 
-              <div>
+              <div className="vacancy-card-details">
                 <p>
-                  <span>Position: </span>
-                  <strong>{vacancy.position?.title}</strong>
+                  <span>Position</span>
+                  <strong>{vacancy.position?.title || "—"}</strong>
                 </p>
                 <p>
-                  <span>Employment Type: </span>
-                  <strong>{vacancy.employmentType}</strong>
+                  <span>Employment Type</span>
+                  <strong>{vacancy.employmentType || "—"}</strong>
                 </p>
                 <p>
-                  <span>Slots: </span>
-                  <strong>{vacancy.availableSlots}</strong>
+                  <span>Slots</span>
+                  <strong>{vacancy.availableSlots ?? 0}</strong>
                 </p>
                 <p>
-                  <span>Applicants: </span>
+                  <span>Applicants</span>
                   <strong>{vacancy.candidates?.length || 0}</strong>
                 </p>
               </div>
 
-              <div>
-                <Link to={`/job-vacancies/${vacancy._id}`}>
+              <div className="vacancy-card-footer">
+                <Link
+                  to={`/job-vacancies/${vacancy._id}`}
+                  className="vacancy-action-link"
+                >
                   See Vacancy Details
                 </Link>
               </div>
@@ -78,7 +99,7 @@ const VacancyList = () => {
           ))}
         </div>
       ) : (
-        <div>
+        <div className="vacancy-empty-state">
           <p>No job vacancies found.</p>
         </div>
       )}
