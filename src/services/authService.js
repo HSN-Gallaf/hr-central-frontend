@@ -26,4 +26,10 @@ const resetPassword = async (formData) => {
   return response.data;
 };
 
-export { signUp, signIn, getCurrentUser, logout, resetPassword };
+const getAllUsers = async () => {
+  const response = await api.get("/auth/users");
+
+  return response.data;
+};
+
+export { signUp, signIn, getCurrentUser, logout, resetPassword, getAllUsers };

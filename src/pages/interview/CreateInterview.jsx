@@ -5,6 +5,7 @@ import { getAllVacancies } from "../../services/jobVacancyService";
 import { getAllEmployees } from "../../services/employeeService";
 import { createOneInterview } from "../../services/interviewService";
 import "./interviews.css";
+import { getAllUsers } from "../../services/authService";
 
 const CreateInterview = () => {
   const navigate = useNavigate();
@@ -34,7 +35,7 @@ const CreateInterview = () => {
         await Promise.all([
           getAllCandidates(),
           getAllVacancies(),
-          getAllEmployees(),
+          getAllUsers(),
         ]);
 
       setCandidates(candidatesResponse);
@@ -137,14 +138,9 @@ const CreateInterview = () => {
                 >
                   <option value="">Select interviewer</option>
                   {interviewers.length > 0
-                    ? interviewers.map((employee) => (
-                        <option
-                          key={employee._id}
-                          value={
-                            employee.user?._id || employee.user || employee._id
-                          }
-                        >
-                          {employee.firstName} {employee.lastName}
+                    ? interviewers.map((user) => (
+                        <option key={user._id} value={user._id}>
+                          {user.username}
                         </option>
                       ))
                     : null}
