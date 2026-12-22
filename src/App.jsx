@@ -31,6 +31,10 @@ import VacancyList from "./pages/jobVacancy/VacancyList";
 import CreateVacancy from "./pages/jobVacancy/CreateVacancy";
 import VacancyDetails from "./pages/jobVacancy/VacancyDetails";
 import UpdateVacancy from "./pages/jobVacancy/UpdateVacancy";
+import InterviewList from "./pages/interview/InterviewList";
+import CreateInterview from "./pages/interview/CreateInterview";
+import InterviewDetails from "./pages/interview/InterviewDetails";
+import UpdateInterview from "./pages/interview/UpdateInterview";
 function App() {
   return (
     <div className="app-layout">
@@ -252,6 +256,40 @@ function App() {
             element={
               <ProtectedRoute>
                 <UpdateVacancy />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Interviews */}
+          <Route
+            path="/interviews"
+            element={
+              <ProtectedRoute>
+                <InterviewList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/interviews/create"
+            element={
+              <ProtectedRoute>
+                <CreateInterview />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/interviews/:interviewId"
+            element={
+              <ProtectedRoute>
+                <InterviewDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/interviews/:interviewId/edit"
+            element={
+              <ProtectedRoute>
+                <UpdateInterview />
               </ProtectedRoute>
             }
           />
