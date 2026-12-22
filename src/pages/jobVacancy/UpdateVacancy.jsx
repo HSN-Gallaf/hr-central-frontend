@@ -146,8 +146,7 @@ const UpdateVacancy = () => {
                   <option value="full-time">Full-time</option>
                   <option value="part-time">Part-time</option>
                   <option value="contract">Contract</option>
-                  <option value="internship">Internship</option>
-                  <option value="remote">Remote</option>
+                  <option value="training">Training</option>
                 </select>
               </div>
 
@@ -159,7 +158,6 @@ const UpdateVacancy = () => {
                   value={formData.status}
                   onChange={handleChange}
                 >
-                  <option value="draft">Draft</option>
                   <option value="open">Open</option>
                   <option value="paused">Paused</option>
                   <option value="closed">Closed</option>
