@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { signIn } from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";
 import "./auth.css";
@@ -24,7 +24,7 @@ const SignInForm = () => {
       const signedInUser = await signIn(formData);
 
       setUser(signedInUser);
-      navigate("/dashboard");
+      navigate("/");
     } catch (err) {
       console.log(`Error: ${err}`);
       setError(err?.response?.data?.message || "Invalid username or password.");

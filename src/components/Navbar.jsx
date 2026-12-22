@@ -13,24 +13,26 @@ function Navbar() {
 
   return (
     <nav className="sidebar">
-      <Link to="/dashboard" className="sidebar-brand">
+      <Link to="/" className="sidebar-brand">
         <span className="sidebar-logo">◆</span>
         <span>HR Central</span>
       </Link>
 
       <div className="sidebar-links">
-        <div className="sidebar-group">
-          {user && <span className="sidebar-group-label">Main</span>}
-          {/* <Link to="/" className="sidebar-link">
-            Homepage
-          </Link> */}
+        {user && !isJobSeeker && (
+          <div className="sidebar-group">
+            <span className="sidebar-group-label">Main</span>
+            {/* <Link to="/" className="sidebar-link">
+              Homepage
+            </Link> */}
 
-          {user && isManagement && (
-            <Link to="/dashboard" className="sidebar-link">
-              Dashboard
-            </Link>
-          )}
-        </div>
+            {isManagement && (
+              <Link to="/dashboard" className="sidebar-link">
+                Dashboard
+              </Link>
+            )}
+          </div>
+        )}
 
         {!user ? (
           <div className="sidebar-group">
