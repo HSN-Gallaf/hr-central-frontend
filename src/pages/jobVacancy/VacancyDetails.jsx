@@ -153,9 +153,17 @@ const VacancyDetails = () => {
               <ul className="vacancy-candidate-list">
                 {vacancy.candidates.map((candidate) => (
                   <li key={candidate._id || candidate}>
-                    {candidate.firstName
-                      ? `${candidate.firstName} ${candidate.lastName} (${candidate.email})`
-                      : candidate}
+                    <span>
+                      {candidate.firstName
+                        ? `${candidate.firstName} ${candidate.lastName} (${candidate.email})`
+                        : candidate}
+                    </span>
+                    <Link
+                      to={`/candidates/${candidate._id || candidate}`}
+                      className="vacancy-candidate-link"
+                    >
+                      Update Candidate
+                    </Link>
                   </li>
                 ))}
               </ul>
