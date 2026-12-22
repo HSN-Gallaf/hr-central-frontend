@@ -9,10 +9,11 @@ function Navbar() {
   const { logout, user } = useAuth();
   const role = user?.role?.toLowerCase();
   const isManagement = MANAGEMENT_ROLES.includes(role);
+  const isJobSeeker = role === "job-seeker";
 
   return (
     <nav className="sidebar">
-      <Link to="/" className="sidebar-brand">
+      <Link to="/dashboard" className="sidebar-brand">
         <span className="sidebar-logo">◆</span>
         <span>HR Central</span>
       </Link>
@@ -57,6 +58,16 @@ function Navbar() {
             </div>
 
             <div className="sidebar-group">
+              <span className="sidebar-group-label">Recruitment</span>
+              <Link to="/job-vacancies" className="sidebar-link">
+                Job Vacancies
+              </Link>
+              <Link to="/interviews" className="sidebar-link">
+                Interviews
+              </Link>
+            </div>
+
+            <div className="sidebar-group">
               <span className="sidebar-group-label">Requests</span>
               <Link to="/requests" className="sidebar-link">
                 Request List
@@ -76,6 +87,19 @@ function Navbar() {
                 className="sidebar-link"
               >
                 My Reviews
+              </Link>
+            </div>
+
+            <button onClick={logout} className="sidebar-link sidebar-logout">
+              Sign Out
+            </button>
+          </>
+        ) : isJobSeeker ? (
+          <>
+            <div className="sidebar-group">
+              <span className="sidebar-group-label">Recruitment</span>
+              <Link to="/job-vacancies" className="sidebar-link">
+                Job Vacancies
               </Link>
             </div>
 
