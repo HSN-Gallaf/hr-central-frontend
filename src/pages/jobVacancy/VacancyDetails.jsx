@@ -148,7 +148,16 @@ const VacancyDetails = () => {
 
         {isManagement && (
           <div className="vacancy-details-card">
-            <h2>Candidates ({vacancy.candidates?.length || 0})</h2>
+            <div className="vacancy-card-header">
+              <h2>Candidates ({vacancy.candidates?.length || 0})</h2>
+              <Link
+                to={`/interviews/${vacancyId}/create`}
+                className="btn-primary"
+              >
+                + Create Interview
+              </Link>
+            </div>
+
             {vacancy.candidates?.length > 0 ? (
               <ul className="vacancy-candidate-list">
                 {vacancy.candidates.map((candidate) => (

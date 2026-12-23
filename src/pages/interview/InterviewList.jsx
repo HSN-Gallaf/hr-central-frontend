@@ -34,12 +34,6 @@ const InterviewList = () => {
           <h1>Interviews</h1>
           <p>View and manage scheduled candidate interviews.</p>
         </div>
-
-        <div className="interview-header-actions">
-          <Link to="/interviews/create" className="btn-primary">
-            + Create Interview
-          </Link>
-        </div>
       </div>
 
       {error && <p className="interview-error">{error}</p>}

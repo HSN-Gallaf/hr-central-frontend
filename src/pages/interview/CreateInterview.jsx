@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { getAllCandidates } from "../../services/candidateService";
-import { getAllVacancies } from "../../services/jobVacancyService";
+import {
+  getAllVacancies,
+  getVacancyCandidates,
+} from "../../services/jobVacancyService";
 import { getAllEmployees } from "../../services/employeeService";
 import { createOneInterview } from "../../services/interviewService";
 import "./interviews.css";
@@ -9,11 +12,12 @@ import { getAllUsers } from "../../services/authService";
 
 const CreateInterview = () => {
   const navigate = useNavigate();
+  const { vacancyId } = useParams();
 
   const [formData, setFormData] = useState({
     candidate: "",
     interviewer: "",
-    jobVacancy: "",
+    jobVacancy: vacancyId,
     date: "",
     interviewType: "onsite",
     location: "",
@@ -31,14 +35,19 @@ const CreateInterview = () => {
 
   const loadData = async () => {
     try {
-      const [candidatesResponse, vacanciesResponse, employeesResponse] =
-        await Promise.all([
-          getAllCandidates(),
-          getAllVacancies(),
-          getAllUsers(),
-        ]);
+      const [
+        candidatesResponse,
+        vacanciesResponse,
+        employeesResponse,
+        vacancyCandidatesResponse,
+      ] = await Promise.all([
+        getAllCandidates(),
+        getAllVacancies(),
+        getAllUsers(),
+        getVacancyCandidates(vacancyId),
+      ]);
 
-      setCandidates(candidatesResponse);
+      setCandidates(vacancyCandidatesResponse.candidates);
       setVacancies(vacanciesResponse);
       setInterviewers(employeesResponse);
     } catch (err) {

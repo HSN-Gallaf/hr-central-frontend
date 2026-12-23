@@ -274,7 +274,7 @@ function App() {
             }
           />
           <Route
-            path="/interviews/create"
+            path="/interviews/:vacancyId/create"
             element={
               <ProtectedRoute>
                 <CreateInterview />

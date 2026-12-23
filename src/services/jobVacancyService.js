@@ -30,10 +30,17 @@ const deleteOneVacancy = async (vacancyId) => {
   return response.data;
 };
 
+const getVacancyCandidates = async (vacancyId) => {
+  const response = await api.get(`/job-vacancies/${vacancyId}/candidates`);
+
+  return response.data;
+};
+
 export {
   createOneVacancy,
   getAllVacancies,
   getOneVacancy,
   updateOneVacancy,
   deleteOneVacancy,
+  getVacancyCandidates,
 };
