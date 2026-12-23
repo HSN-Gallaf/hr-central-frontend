@@ -6,6 +6,7 @@ import "./employees.css";
 import { getAllDepartments } from "../../services/departmentService";
 import { getAllPositions } from "../../services/positionService";
 import { createOneEmployee } from "../../services/employeeService";
+import { showToast } from "../../components/showToast";
 
 const CreateEmployee = () => {
   const navigate = useNavigate();
@@ -25,6 +26,9 @@ const CreateEmployee = () => {
   const [departments, setDepartments] = useState([]);
   const [positions, setPositions] = useState([]);
   const [error, setError] = useState("");
+
+  const notifyCreate = () =>
+    showToast("Project Created Successfully", "#16a34a");
 
   const handleChange = (event) => {
     setFormData({ ...formData, [event.target.name]: event.target.value });
@@ -46,6 +50,7 @@ const CreateEmployee = () => {
     try {
       event.preventDefault();
       const response = await createOneEmployee(formData);
+      notifyCreate();
       navigate("/employees");
     } catch (err) {
       setError(err?.response?.data?.message);
