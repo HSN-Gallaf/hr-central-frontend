@@ -30,10 +30,17 @@ const deleteOneInterview = async (interviewId) => {
   return response.data;
 };
 
+const getMyInterviews = async () => {
+  const response = await api.get("/interviews/my-interviews");
+
+  return response.data;
+};
+
 export {
   createOneInterview,
   getAllInterviews,
   getOneInterview,
   updateOneInterview,
   deleteOneInterview,
+  getMyInterviews,
 };

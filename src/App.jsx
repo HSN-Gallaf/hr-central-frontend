@@ -39,6 +39,7 @@ import CreateCandidate from "./pages/candidate/CreateCandidate";
 import MyApplications from "./pages/candidate/MyApplications";
 import CandidateDetails from "./pages/candidate/CandidateDetails";
 import UpdateCandidate from "./pages/candidate/UpdateCandidate";
+import MyInterviews from "./pages/interview/MyInterviews";
 function App() {
   return (
     <div className="app-layout">
@@ -270,6 +271,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <InterviewList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/interviews/my-interviews"
+            element={
+              <ProtectedRoute>
+                <MyInterviews />
               </ProtectedRoute>
             }
           />

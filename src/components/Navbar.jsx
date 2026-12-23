@@ -107,6 +107,9 @@ function Navbar() {
               <Link to="/candidates/my-applications" className="sidebar-link">
                 My Applications
               </Link>
+              <Link to="/interviews/my-interviews" className="sidebar-link">
+                My Interviews
+              </Link>
             </div>
 
             <button onClick={logout} className="sidebar-link sidebar-logout">

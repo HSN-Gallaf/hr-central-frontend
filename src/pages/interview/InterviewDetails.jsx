@@ -4,7 +4,10 @@ import {
   deleteOneInterview,
   getOneInterview,
 } from "../../services/interviewService";
+import { useAuth } from "../../context/AuthContext";
 import "./interviews.css";
+
+const MANAGEMENT_ROLES = ["admin", "hr", "manager"];
 
 const getStatusBadgeClass = (status) => {
   if (status === "completed") return "is-completed";
@@ -16,6 +19,11 @@ const getStatusBadgeClass = (status) => {
 const InterviewDetails = () => {
   const { interviewId } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
+
+  const role = user?.role?.toLowerCase();
+  const isManagement = MANAGEMENT_ROLES.includes(role);
+  const isJobSeeker = role === "job-seeker";
 
   const [interview, setInterview] = useState({
     candidate: null,
@@ -65,18 +73,29 @@ const InterviewDetails = () => {
         </div>
 
         <div className="interview-header-actions">
-          <Link to="/interviews" className="btn-secondary">
+          <Link
+            to={isJobSeeker ? "/interviews/my-interviews" : "/interviews"}
+            className="btn-secondary"
+          >
             Back to List
           </Link>
-          <Link
-            to={`/interviews/${interview._id}/edit`}
-            className="btn-primary"
-          >
-            Edit Interview
-          </Link>
-          <button type="button" className="btn-danger" onClick={handleDelete}>
-            Delete Interview
-          </button>
+          {isManagement && (
+            <>
+              <Link
+                to={`/interviews/${interview._id}/edit`}
+                className="btn-primary"
+              >
+                Edit Interview
+              </Link>
+              <button
+                type="button"
+                className="btn-danger"
+                onClick={handleDelete}
+              >
+                Delete Interview
+              </button>
+            </>
+          )}
         </div>
       </div>
 
